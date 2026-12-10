@@ -13,13 +13,16 @@ Supports the AirTouch 4 and AirTouch 5.
 ![AirTouch](./images/3-console-themes-slider-010-1536x565.webp)
 
 ## Table Of Contents
+<!-- ha-marketplace:exclude-start -->
 * [:computer: Installation](#-installation)
+<!-- ha-marketplace:exclude-end -->
 * [:gear: Configuration](#️-configuration)
 * [:bulb: Usage](#-usage)
 * [:hammer_and_wrench: Automation Blueprints](#️-automation-blueprints)
 * [:yellow_heart: Say Thank You](#-say-thank-you)
 
 
+<!-- ha-marketplace:exclude-start -->
 ## :computer: Installation
 This custom integration is an alternative to the built-in AirTouch 4 and AirTouch 5 integrations.
 The built-in integrations are not required for the custom integration to work.
@@ -45,6 +48,7 @@ This integration can be added to Home Assistant using HACS:
 [![Add integration][my-hass-add-integration-img]][my-hass-add-integration]
 
 </details>
+<!-- ha-marketplace:exclude-end -->
 
 ## :gear: Configuration
 Configuration of the integration is performed using a config flow in the user interface.
