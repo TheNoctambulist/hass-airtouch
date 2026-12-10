@@ -1,13 +1,39 @@
 """Provides mix-ins for common entity logic."""
 
-from typing import TYPE_CHECKING, cast
+import dataclasses
+from typing import TYPE_CHECKING
 
+import homeassistant.helpers.typing as hass_typing
 from homeassistant.helpers.entity import Entity
 
 if TYPE_CHECKING:
     import pyairtouch
+    from homeassistant.helpers.device_registry import ChildDeviceInfo, DeviceInfo
 
     from . import devices
+
+
+def _get_device_name(
+    device_info: DeviceInfo | ChildDeviceInfo | None, default_name: str = "<Unknown>"
+) -> str:
+    if device_info is None:
+        return default_name
+
+    # Backwards Compatibility: <2026.11
+    if not dataclasses.is_dataclass(device_info):
+        return device_info.get("name", default_name)
+
+    # Backwards Compatibility: <2026.12
+    # To be replaced with "from homeassistant.helpers.typing import Undefined" once
+    # backwards compatibility is no longer required.
+    if not hasattr(hass_typing, "Undefined"):
+        Undefined = hass_typing.UNDEFINED  # noqa: N806
+    else:
+        Undefined = hass_typing.Undefined  # noqa: N806
+
+    if device_info.name is not None and device_info.name is not Undefined:
+        return device_info.name
+    return default_name
 
 
 class AirTouchConsoleEntity(Entity):
@@ -48,9 +74,7 @@ class AirTouchConsoleEntity(Entity):
 
     def __repr__(self) -> str:
         """Return a basic string representation of the entity."""
-        device_name: str = "<Unknown>"
-        if self._attr_device_info:
-            device_name = cast("str", self._attr_device_info.get("name", device_name))
+        device_name = _get_device_name(self._attr_device_info)
         return f"<{self.__class__.__name__}: {device_name} ({self._attr_unique_id})>"
 
 
@@ -111,9 +135,7 @@ class AirTouchAcEntity(Entity):
 
     def __repr__(self) -> str:
         """Return a basic string representation of the entity."""
-        device_name: str = "<Unknown>"
-        if self._attr_device_info:
-            device_name = cast("str", self._attr_device_info.get("name", device_name))
+        device_name = _get_device_name(self._attr_device_info)
         return f"<{self.__class__.__name__}: {device_name} ({self._attr_unique_id})>"
 
 
@@ -165,7 +187,5 @@ class AirTouchZoneEntity(Entity):
 
     def __repr__(self) -> str:
         """Return a basic string representation of the entity."""
-        device_name: str = "<Unknown>"
-        if self._attr_device_info:
-            device_name = cast("str", self._attr_device_info.get("name", device_name))
+        device_name = _get_device_name(self._attr_device_info)
         return f"<{self.__class__.__name__}: {device_name} ({self._attr_unique_id})>"

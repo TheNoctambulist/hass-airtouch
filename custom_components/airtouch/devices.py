@@ -74,8 +74,16 @@ class ZoneDevice:
 
     def _register_device(self) -> device_registry.ChildDeviceEntry:
         registry = device_registry.async_get(self._hass)
-        return registry.async_get_or_create_child(
-            config_entry_id=self._config_entry_id, **self._device_info
+
+        # Backwards Compatibility: <2026.12
+        if not hasattr(registry, "async_get_or_create_child_from_info"):
+            return registry.async_get_or_create_child(
+                config_entry_id=self._config_entry_id, **self._device_info
+            )
+
+        return registry.async_get_or_create_child_from_info(
+            config_entry_id=self._config_entry_id,
+            device_info=self.device_info,
         )
 
     def _find_area(self, name: str) -> str | None:
@@ -168,8 +176,15 @@ class AcDevice:
 
     def _register_device(self) -> device_registry.DeviceEntry:
         registry = device_registry.async_get(self._hass)
-        return registry.async_get_or_create(
-            config_entry_id=self._config_entry_id, **self._device_info
+
+        # Backwards Compatibility: <2026.12
+        if not hasattr(registry, "async_get_or_create_from_info"):
+            return registry.async_get_or_create(
+                config_entry_id=self._config_entry_id, **self._device_info
+            )
+        return registry.async_get_or_create_from_info(
+            config_entry_id=self._config_entry_id,
+            device_info=self.device_info,
         )
 
 
@@ -229,8 +244,15 @@ class AirTouchDevice:
 
     def _register_device(self) -> device_registry.DeviceEntry:
         registry = device_registry.async_get(self._hass)
-        return registry.async_get_or_create(
-            config_entry_id=self._config_entry_id, **self._device_info
+
+        # Backwards Compatibility: <2026.12
+        if not hasattr(registry, "async_get_or_create_from_info"):
+            return registry.async_get_or_create(
+                config_entry_id=self._config_entry_id, **self._device_info
+            )
+        return registry.async_get_or_create_from_info(
+            config_entry_id=self._config_entry_id,
+            device_info=self.device_info,
         )
 
 
