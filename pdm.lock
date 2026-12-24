@@ -2172,7 +2172,7 @@ files = [
 
 [[package]]
 name = "pyairtouch"
-version = "4.0.0"
+version = "4.0.1"
 requires_python = ">=3.11"
 summary = "A fully typed asyncio API for the Polyaire AirTouch AC controllers"
 groups = ["default"]
@@ -2181,8 +2181,8 @@ dependencies = [
     "typing-extensions>=4.9.0",
 ]
 files = [
-    {file = "pyairtouch-4.0.0-py3-none-any.whl", hash = "sha256:a2ca6eb672281819c8d4a55ef02ca0b11aa5c5e89b8196102a5de8d82e3e68df"},
-    {file = "pyairtouch-4.0.0.tar.gz", hash = "sha256:4608f3e7dcc3188357a8fef62c908b0dc8895f4cdf971877a13111a46888c980"},
+    {file = "pyairtouch-4.0.1-py3-none-any.whl", hash = "sha256:c3420739e1138e8bc5a37eabed125f8fd004271cf87cbb9ab65d5687e16bd10d"},
+    {file = "pyairtouch-4.0.1.tar.gz", hash = "sha256:07bebc8f3644335d1bd56f8dd65bcd1a63065133783190326904428940accafe"},
 ]
 
 [[package]]

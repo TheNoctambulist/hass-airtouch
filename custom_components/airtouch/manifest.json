@@ -17,7 +17,7 @@
     "pyairtouch"
   ],
   "requirements": [
-    "pyairtouch==4.0.0"
+    "pyairtouch==4.0.1"
   ],
   "version": "0.0.0"
 }
